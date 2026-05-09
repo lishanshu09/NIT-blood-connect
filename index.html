@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIT Blood Connect — Campus Blood Donor Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --red: #C8102E;
+  --red-dark: #9B0B22;
+  --red-light: #FFF0F2;
+  --red-mid: #FCDCE1;
+  --white: #ffffff;
+  --gray-50: #F9F8F6;
+  --gray-100: #F0EEE9;
+  --gray-200: #E0DDD6;
+  --gray-400: #9B9890;
+  --gray-600: #5C5A55;
+  --gray-800: #2C2B28;
+  --green: #1E7A3C;
+  --green-light: #E8F7ED;
+  --amber: #C47A00;
+  --amber-light: #FFF8E6;
+  --blue: #1A5FAD;
+  --blue-light: #E8F0FB;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xl: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--gray-50); color: var(--gray-800); min-height: 100vh; overflow-x: hidden; }
+
+/* ─── SCREEN SYSTEM ─── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ─── LANDING PAGE ─── */
+#screen-landing { background: var(--white); }
+.landing-nav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; border-bottom: 1px solid var(--gray-100); position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); z-index: 100; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-icon { width: 40px; height: 40px; background: var(--red); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+.brand-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--gray-800); }
+.brand-name span { color: var(--red); }
+.nav-actions { display: flex; gap: 10px; }
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 5rem 2rem 4rem; max-width: 700px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--red-light); color: var(--red-dark); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; color: var(--gray-800); margin-bottom: 1.25rem; }
+.hero h1 em { color: var(--red); font-style: normal; }
+.hero p { font-size: 1.1rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 2rem; max-width: 500px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.stats-strip { display: flex; gap: 0; border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); background: var(--gray-50); }
+.stat-item { flex: 1; text-align: center; padding: 1.5rem 1rem; border-right: 1px solid var(--gray-100); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--red); }
+.stat-label { font-size: 12px; color: var(--gray-400); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.features { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+.features h2 { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; text-align: center; margin-bottom: 2.5rem; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.feature-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.5rem; transition: box-shadow 0.2s, transform 0.2s; }
+.feature-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.feature-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 1rem; }
+.feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.feature-card p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+/* ─── AUTH PAGES ─── */
+#screen-login, #screen-register { background: var(--gray-50); justify-content: center; align-items: center; }
+.auth-box { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-xl); padding: 2.5rem; width: 100%; max-width: 460px; box-shadow: var(--shadow-lg); margin: 2rem; }
+.auth-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+.auth-title { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
+.auth-sub { font-size: 13px; color: var(--gray-600); margin-bottom: 1.75rem; }
+
+/* ─── MAIN APP SHELL ─── */
+#screen-app { flex-direction: row; }
+.sidebar { width: 240px; background: var(--white); border-right: 1px solid var(--gray-100); display: flex; flex-direction: column; min-height: 100vh; position: sticky; top: 0; flex-shrink: 0; }
+.sidebar-logo { padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 10px; }
+.sidebar-logo .brand-name { font-size: 15px; }
+.sidebar-logo .brand-tagline { font-size: 11px; color: var(--gray-400); }
+.nav { padding: 1rem 0.75rem; flex: 1; overflow-y: auto; }
+.nav-label { font-size: 10px; color: var(--gray-400); padding: 0.75rem 0.625rem 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.nav-link { display: flex; align-items: center; gap: 10px; padding: 0.625rem 0.875rem; border-radius: var(--radius-sm); font-size: 13.5px; color: var(--gray-600); cursor: pointer; margin-bottom: 2px; transition: all 0.15s; text-decoration: none; border: none; background: none; width: 100%; text-align: left; font-family: 'DM Sans', sans-serif; }
+.nav-link:hover { background: var(--gray-50); color: var(--gray-800); }
+.nav-link.active { background: var(--red-light); color: var(--red-dark); font-weight: 600; }
+.nav-link i { font-size: 15px; width: 18px; text-align: center; }
+.nav-badge { margin-left: auto; background: var(--red); color: white; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+.sidebar-user { padding: 1rem; border-top: 1px solid var(--gray-100); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.sidebar-user:hover { background: var(--gray-50); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--red-light); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--red-dark); flex-shrink: 0; }
+.avatar.lg { width: 60px; height: 60px; font-size: 18px; }
+.main-content { flex: 1; overflow-y: auto; }
+.topbar { background: var(--white); border-bottom: 1px solid var(--gray-100); padding: 1rem 1.75rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.topbar-title { font-size: 17px; font-weight: 600; }
+.page { display: none; padding: 1.75rem; }
+.page.active { display: block; }
+
+/* ─── BUTTONS ─── */
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 0.5rem 1.1rem; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; font-family: 'DM Sans', sans-serif; text-decoration: none; }
+.btn-primary { background: var(--red); color: white; border-color: var(--red); }
+.btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+.btn-outline { background: white; color: var(--gray-800); border-color: var(--gray-200); }
+.btn-outline:hover { background: var(--gray-50); border-color: var(--gray-400); }
+.btn-ghost { background: transparent; color: var(--gray-600); border-color: transparent; }
+.btn-ghost:hover { background: var(--gray-100); }
+.btn-green { background: var(--green); color: white; border-color: var(--green); }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 12px; }
+.btn-lg { padding: 0.75rem 1.75rem; font-size: 15px; }
+.btn-block { width: 100%; justify-content: center; }
+
+/* ─── FORM ELEMENTS ─── */
+.form-group { margin-bottom: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-600); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+input, select, textarea { width: 100%; padding: 0.6rem 0.875rem; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 14px; font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--gray-800); transition: border-color 0.15s, box-shadow 0.15s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,0.1); }
+input::placeholder { color: var(--gray-400); }
+textarea { resize: vertical; min-height: 80px; }
+
+/* ─── CARDS ─── */
+.card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.card-title { font-size: 14px; font-weight: 600; color: var(--gray-800); margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; }
+
+/* ─── BADGES ─── */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge-red { background: var(--red-mid); color: var(--red-dark); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-gray { background: var(--gray-100); color: var(--gray-600); }
+
+/* ─── GRID SYSTEM ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+/* ─── METRIC CARDS ─── */
+.metric { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.25rem; }
+.metric-icon-wrap { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+.metric-value { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+.metric-label { font-size: 12px; color: var(--gray-400); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-sub { font-size: 11px; color: var(--gray-400); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+
+/* ─── EMERGENCY REQUEST CARDS ─── */
+.req-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.25rem 1.25rem 1.25rem 1.5rem; margin-bottom: 1rem; position: relative; overflow: hidden; transition: box-shadow 0.2s; }
+.req-card:hover { box-shadow: var(--shadow); }
+.req-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.req-card.critical::before { background: var(--red); }
+.req-card.high::before { background: var(--amber); }
+.req-card.medium::before { background: var(--blue); }
+.req-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.blood-type-big { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--red); line-height: 1; }
+.req-meta { display: flex; gap: 1rem; font-size: 12px; color: var(--gray-400); margin-top: 8px; flex-wrap: wrap; }
+.req-meta span { display: flex; align-items: center; gap: 4px; }
+.req-actions { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+.progress-bar { height: 5px; background: var(--gray-100); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.progress-fill { height: 100%; border-radius: 999px; background: var(--red); transition: width 0.5s; }
+
+/* ─── DONOR TABLE ─── */
+.donor-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.donor-table th { text-align: left; font-size: 11px; color: var(--gray-400); padding: 0.6rem 1rem; border-bottom: 1px solid var(--gray-100); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.donor-table td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--gray-100); }
+.donor-table tr:last-child td { border-bottom: none; }
+.donor-table tr:hover td { background: var(--gray-50); }
+.donor-name-cell { font-weight: 600; font-size: 14px; }
+.donor-sub-cell { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-green { background: #22C55E; }
+.dot-gray { background: var(--gray-400); }
+.dot-red { background: var(--red); }
+
+/* ─── BLOOD GROUP GRID ─── */
+.blood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.blood-cell { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 0.875rem; text-align: center; cursor: pointer; transition: all 0.15s; }
+.blood-cell:hover, .blood-cell.active { background: var(--red-light); border-color: var(--red); }
+.blood-type-label { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900; color: var(--red); }
+.blood-count-label { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+/* ─── NOTIFICATION ITEMS ─── */
+.notif-item { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 0.75rem; display: flex; gap: 12px; }
+.notif-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.notif-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.notif-body { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+.notif-time { font-size: 11px; color: var(--gray-400); margin-top: 6px; }
+.notif-cta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+/* ─── TABS ─── */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--gray-200); margin-bottom: 1.25rem; }
+.tab { padding: 0.625rem 1.25rem; font-size: 13.5px; color: var(--gray-400); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; font-weight: 500; }
+.tab.active { color: var(--red); border-bottom-color: var(--red); font-weight: 600; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ─── EMERGENCY BANNER ─── */
+.emergency-banner { background: var(--red-light); border: 1px solid var(--red-mid); border-radius: var(--radius); padding: 1rem 1.25rem; display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+.pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex-shrink: 0; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.2)} }
+
+/* ─── TOAST ─── */
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--gray-800); color: white; padding: 0.875rem 1.25rem; border-radius: var(--radius); font-size: 13px; max-width: 320px; box-shadow: var(--shadow-lg); animation: slideIn 0.3s ease; display: flex; align-items: flex-start; gap: 10px; }
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red-dark); }
+.toast.warning { background: var(--amber); }
+@keyframes slideIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── MODAL ─── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border-radius: var(--radius-xl); width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+.modal-header { padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--white); z-index: 1; }
+.modal-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 900; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--gray-100); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ─── VERIFIED BADGE ─── */
+.verified { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--green); font-weight: 600; }
+
+/* ─── OTP INPUT ─── */
+.otp-row { display: flex; gap: 8px; justify-content: center; margin: 1.5rem 0; }
+.otp-input { width: 50px; height: 54px; text-align: center; font-size: 1.25rem; font-weight: 700; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); }
+.otp-input:focus { border-color: var(--red); }
+
+/* ─── ANALYTICS ─── */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bar-label { font-size: 12px; font-weight: 600; color: var(--red); width: 36px; }
+.bar-track { flex: 1; height: 8px; background: var(--gray-100); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--red); border-radius: 999px; }
+.bar-val { font-size: 12px; color: var(--gray-400); min-width: 24px; }
+
+/* ─── QR MOCKUP ─── */
+.qr-box { width: 90px; height: 90px; border: 1.5px solid var(--gray-200); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--gray-400); background: var(--gray-50); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-strip { flex-wrap: wrap; }
+  .stat-item { flex: 1 0 40%; }
+}
+
+/* ─── MISC ─── */
+.section-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 900; margin-bottom: 1rem; }
+.divider { border: none; border-top: 1px solid var(--gray-100); margin: 1.25rem 0; }
+.text-muted { color: var(--gray-400); }
+.text-sm { font-size: 12px; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.flex { display: flex; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-center { display: flex; align-items: center; }
+.gap-1 { gap: 6px; }
+.gap-2 { gap: 10px; }
+.gap-3 { gap: 1rem; }
+.w-full { width: 100%; }
+
+/* ─── CHART CANVAS ─── */
+.chart-wrap { position: relative; height: 220px; width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ LANDING SCREEN ═══════════════════════════════════ -->
+<div id="screen-landing" class="screen active">
+  <nav class="landing-nav">
+    <a href="#" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div>
+        <div class="brand-name"><span>Blood</span> Connect</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="goTo('login')">Sign In</button>
+      <button class="btn btn-primary" onclick="goTo('register')"><i class="fa-solid fa-user-plus"></i> Register</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge"><i class="fa-solid fa-circle-dot" style="color:var(--red)"></i> NIT Campus Platform</div>
+    <h1>Save Lives Within Your <em>Campus</em></h1>
+    <p>A secure blood donor management and emergency notification system exclusively for NIT students, faculty, and staff. Register as a donor. Respond when it matters most.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="goTo('register')"><i class="fa-solid fa-heart"></i> Become a Donor</button>
+      <button class="btn btn-outline btn-lg" onclick="goTo('login')">View Dashboard</button>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">847</div><div class="stat-label">Registered Donors</div></div>
+    <div class="stat-item"><div class="stat-num">142</div><div class="stat-label">Lives Saved</div></div>
+    <div class="stat-item"><div class="stat-num">94%</div><div class="stat-label">Fulfillment Rate</div></div>
+    <div class="stat-item"><div class="stat-num">48min</div><div class="stat-label">Avg Response Time</div></div>
+  </div>
+
+  <div class="features">
+    <h2>Everything your campus needs</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--red-light);color:var(--red)"><i class="fa-solid fa-bell"></i></div>
+        <h3>Instant Notifications</h3>
+        <p>All matching donors receive SMS, email, and push notifications the moment a request is posted.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--blue-light);color:var(--blue)"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Verified Requests Only</h3>
+        <p>Only approved college authorities can post emergency requests. Every request is admin-verified.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--green-light);color:var(--green)"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Live Dashboard</h3>
+        <p>Real-time view of active requests, volunteer count, and fulfillment status for every request.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--amber-light);color:var(--amber)"><i class="fa-solid fa-lock"></i></div>
+        <h3>Secure & Private</h3>
+        <p>Donor contacts are encrypted and only shared with requesters after a volunteer confirms.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ LOGIN SCREEN ═══════════════════════════════════ -->
+<div id="screen-login" class="screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <span class="brand-name"><span>Blood</span> Connect</span>
+    </div>
+    <div class="auth-title">Welcome back</div>
+    <div class="auth-sub">Sign in with your college email to continue</div>
+    <div class="form-group">
+      <label>College Email</label>
+      <input type="email" id="login-email" placeholder="yourname@nitrr.ac.in" value="arjun@nitrr.ac.in">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="Enter password" value="••••••••">
+    </div>
+    <div style="text-align:right;margin-bottom:1rem"><a href="#" style="font-size:12px;color:var(--red);text-decoration:none">Forgot password?</a></div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In</button>
+    <div style="text-align:center;margin-top:1.25rem;font-size:13px;color:var(--gray-400)">Don't have an account? <a href="#" onclick="goTo('register')" style="color:var(--red);font-weight:600;text-decoration:none">Register here</a></div>
+    <div style="margin-top:1rem;text-align:center"><a href="#" onclick="goTo('landing')" style="font-size:12px;color:var(--gray-400);text-decoration:none"><i class="fa-solid fa-arrow-left"></i> Back to home</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ REGISTER SCREEN ═══════════════════════════════════ -->
+<div id="screen-register" class="screen">
+  <div class="auth-box" style="max-width:520px">
+    <div class="auth-logo">
+      <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <span class="brand-name"><span>Blood</span> Connect</span>
+    </div>
+
+    <!-- Step 1: Basic Info -->
+    <div id="reg-step-1">
+      <div class="auth-title">Create Account</div>
+      <div class="auth-sub">Step 1 of 3 — Basic Information</div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input placeholder="Your full name" id="reg-name"></div>
+        <div class="form-group"><label>Roll Number</label><input placeholder="2022CSE012" id="reg-roll"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Branch</label>
+          <select id="reg-branch"><option>CSE</option><option>ECE</option><option>ME</option><option>Civil</option><option>EE</option><option>Faculty/Staff</option></select>
+        </div>
+        <div class="form-group"><label>Year</label>
+          <select id="reg-year"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>College Email</label><input type="email" placeholder="yourname@nitrr.ac.in" id="reg-email"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" id="reg-phone"></div>
+      <button class="btn btn-primary btn-block" onclick="regStep(2)">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Step 2: Donor Info -->
+    <div id="reg-step-2" style="display:none">
+      <div class="auth-title">Donor Details</div>
+      <div class="auth-sub">Step 2 of 3 — Health & Identity</div>
+      <div class="form-row">
+        <div class="form-group"><label>Blood Group</label>
+          <select id="reg-blood"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+        <div class="form-group"><label>Age</label><input type="number" min="18" max="65" placeholder="21" id="reg-age"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Gender</label>
+          <select><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
+        </div>
+        <div class="form-group"><label>Last Donation Date</label><input type="date" id="reg-lastdon"></div>
+      </div>
+      <div class="form-group"><label>Hostel / Address</label><input placeholder="e.g. Bhopal Bhawan, Room 204" id="reg-hostel"></div>
+      <div class="form-group"><label>Any Medical Conditions?</label><textarea placeholder="None / list if any (e.g. diabetes, hypertension)" style="min-height:60px"></textarea></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline" onclick="regStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <button class="btn btn-primary" style="flex:1" onclick="regStep(3)">Continue <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Step 3: OTP Verify -->
+    <div id="reg-step-3" style="display:none">
+      <div class="auth-title">Verify Email</div>
+      <div class="auth-sub">Step 3 of 3 — We sent a 6-digit OTP to your college email</div>
+      <div style="background:var(--red-light);border-radius:var(--radius-sm);padding:0.75rem 1rem;font-size:13px;color:var(--red-dark);margin-bottom:1.25rem">
+        <i class="fa-solid fa-envelope"></i> OTP sent to <strong>arjun@nitrr.ac.in</strong>
+      </div>
+      <div class="otp-row">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,0)" id="otp0" value="4">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,1)" id="otp1" value="2">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,2)" id="otp2" value="8">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,3)" id="otp3" value="1">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,4)" id="otp4" value="9">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,5)" id="otp5" value="7">
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" onclick="verifyOTP()"><i class="fa-solid fa-shield-halved"></i> Verify & Create Account</button>
+      <div style="text-align:center;margin-top:1rem;font-size:12px;color:var(--gray-400)">Didn't receive OTP? <a href="#" style="color:var(--red);text-decoration:none">Resend</a></div>
+      <div style="display:flex;gap:8px;margin-top:0.75rem">
+        <button class="btn btn-outline" onclick="regStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ MAIN APP ═══════════════════════════════════ -->
+<div id="screen-app" class="screen" style="flex-direction:row">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand-icon" style="width:34px;height:34px;font-size:15px"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div>
+        <div class="brand-name" style="font-size:14px"><span>Blood</span> Connect</div>
+        <div class="sidebar-logo brand-tagline" style="font-size:10px;color:var(--gray-400);padding:0;border:none">NIT Campus</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">Main</div>
+      <button class="nav-link active" onclick="showPage('dashboard',this)"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+      <button class="nav-link" onclick="showPage('requests',this)"><i class="fa-solid fa-circle-exclamation"></i> Emergency Requests <span class="nav-badge">3</span></button>
+      <button class="nav-link" onclick="showPage('donors',this)"><i class="fa-solid fa-users"></i> Donor Directory</button>
+      <button class="nav-link" onclick="showPage('notifications',this)"><i class="fa-solid fa-bell"></i> Notifications <span class="nav-badge">5</span></button>
+      <div class="nav-label">Manage</div>
+      <button class="nav-link" onclick="showPage('profile',this)"><i class="fa-solid fa-circle-user"></i> My Profile</button>
+      <button class="nav-link" onclick="showPage('admin',this)"><i class="fa-solid fa-shield-halved"></i> Admin Panel</button>
+      <button class="nav-link" onclick="showPage('analytics',this)"><i class="fa-solid fa-chart-simple"></i> Analytics</button>
+      <div class="nav-label">Account</div>
+      <button class="nav-link" onclick="doLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+    </nav>
+    <div class="sidebar-user" onclick="showPage('profile',null)">
+      <div class="avatar">AS</div>
+      <div>
+        <div style="font-size:13px;font-weight:600">Arjun Sharma</div>
+        <div style="font-size:11px;color:var(--gray-400)">Admin • B+</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="flex gap-2">
+        <button class="btn btn-outline btn-sm" onclick="showPage('notifications',null)"><i class="fa-solid fa-bell"></i> <span style="background:var(--red);color:white;border-radius:999px;font-size:10px;padding:1px 6px">5</span></button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('req-modal')"><i class="fa-solid fa-plus"></i> New Request</button>
+      </div>
+    </div>
+
+    <!-- ─── DASHBOARD PAGE ─── -->
+    <div id="page-dashboard" class="page active">
+      <div class="emergency-banner">
+        <div class="pulse-dot"></div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600;color:var(--red-dark)">3 active emergency requests — matching donors are being notified</div>
+          <div style="font-size:11px;color:var(--red);margin-top:2px">Last updated just now</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showPage('requests',null)">View All</button>
+      </div>
+
+      <div class="grid-4 mb-3">
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--red-light);color:var(--red)"><i class="fa-solid fa-users"></i></div>
+          <div class="metric-value">847</div>
+          <div class="metric-label">Registered Donors</div>
+          <div class="metric-sub"><i class="fa-solid fa-arrow-up" style="color:var(--green)"></i> +12 this month</div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--amber-light);color:var(--amber)"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="metric-value">3</div>
+          <div class="metric-label">Active Requests</div>
+          <div class="metric-sub"><span class="dot dot-red"></span> 2 critical</div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--green-light);color:var(--green)"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="metric-value">142</div>
+          <div class="metric-label">Fulfilled Requests</div>
+          <div class="metric-sub"><i class="fa-solid fa-percent" style="font-size:10px"></i> 94.2% success rate</div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--blue-light);color:var(--blue)"><i class="fa-solid fa-heart"></i></div>
+          <div class="metric-value">589</div>
+          <div class="metric-label">Available Donors</div>
+          <div class="metric-sub">69.5% availability</div>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-3">
+        <div class="card">
+          <div class="card-title">Blood Group Distribution <span class="badge badge-gray">847 total</span></div>
+          <div class="blood-grid" id="dash-blood-grid">
+            <div class="blood-cell" onclick="filterBlood('O+')"><div class="blood-type-label">O+</div><div class="blood-count-label">234</div></div>
+            <div class="blood-cell" onclick="filterBlood('A+')"><div class="blood-type-label">A+</div><div class="blood-count-label">198</div></div>
+            <div class="blood-cell" onclick="filterBlood('B+')"><div class="blood-type-label">B+</div><div class="blood-count-label">167</div></div>
+            <div class="blood-cell" onclick="filterBlood('AB+')"><div class="blood-type-label">AB+</div><div class="blood-count-label">89</div></div>
+            <div class="blood-cell" onclick="filterBlood('O-')"><div class="blood-type-label">O-</div><div class="blood-count-label">72</div></div>
+            <div class="blood-cell" onclick="filterBlood('A-')"><div class="blood-type-label">A-</div><div class="blood-count-label">48</div></div>
+            <div class="blood-cell" onclick="filterBlood('B-')"><div class="blood-type-label">B-</div><div class="blood-count-label">28</div></div>
+            <div class="blood-cell" onclick="filterBlood('AB-')"><div class="blood-type-label">AB-</div><div class="blood-count-label">11</div></div>
+          </div>
+          <div class="text-sm text-muted mt-1">Click a blood type to filter donors</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Active Emergencies <button class="btn btn-ghost btn-sm" onclick="showPage('requests',null)">See all →</button></div>
+          <div class="req-card critical">
+            <div class="req-header">
+              <div>
+                <div class="blood-type-big">O−</div>
+                <div style="font-size:14px;font-weight:600;margin-top:2px">Rajat Kumar</div>
+                <div style="font-size:12px;color:var(--gray-400)"><i class="fa-solid fa-hospital"></i> AIIMS Raipur</div>
+              </div>
+              <div style="text-align:right">
+                <span class="badge badge-red">Critical</span>
+                <div style="font-size:12px;color:var(--gray-400);margin-top:4px">2 units needed</div>
+                <div class="verified mt-1"><i class="fa-solid fa-shield-check"></i> Verified</div>
+              </div>
+            </div>
+            <div class="req-meta">
+              <span><i class="fa-regular fa-clock"></i> 14 min ago</span>
+              <span><i class="fa-solid fa-user-check"></i> 1 volunteer</span>
+              <span><i class="fa-regular fa-calendar"></i> Before 6 PM</span>
+            </div>
+            <div class="req-actions">
+              <button class="btn btn-primary btn-sm" onclick="acceptReq('O-')"><i class="fa-solid fa-check"></i> Accept</button>
+              <button class="btn btn-outline btn-sm" onclick="toast('Response recorded. Thank you.','info')"><i class="fa-solid fa-xmark"></i> Decline</button>
+              <button class="btn btn-outline btn-sm"><i class="fa-solid fa-phone"></i> Contact</button>
+            </div>
+          </div>
+          <div class="req-card high">
+            <div class="req-header">
+              <div>
+                <div class="blood-type-big">B+</div>
+                <div style="font-size:14px;font-weight:600;margin-top:2px">Priya Desai</div>
+                <div style="font-size:12px;color:var(--gray-400)"><i class="fa-solid fa-hospital"></i> Ram Krishna Care</div>
+              </div>
+              <div style="text-align:right">
+                <span class="badge badge-amber">High</span>
+                <div style="font-size:12px;color:var(--gray-400);margin-top:4px">3 units needed</div>
+                <div class="verified mt-1"><i class="fa-solid fa-shield-check"></i> Verified</div>
+              </div>
+            </div>
+            <div class="req-meta">
+              <span><i class="fa-regular fa-clock"></i> 1 hr ago</span>
+              <span><i class="fa-solid fa-user-check"></i> 3/3 volunteers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recent Successful Donations <span class="badge badge-green">142 total</span></div>
+        <table class="donor-table">
+          <thead><tr><th>Donor</th><th>Blood Group</th><th>Category</th><th>Hospital</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="donor-name-cell">Neha Rao</div><div class="donor-sub-cell">CSE · 3rd Year</div></td>
+              <td><span class="badge badge-red">O+</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td>AIIMS Raipur</td>
+              <td class="text-muted text-sm">May 8, 2025</td>
+              <td><span class="badge badge-green"><i class="fa-solid fa-check"></i> Donated</span></td>
+            </tr>
+            <tr>
+              <td><div class="donor-name-cell">Dr. Vikram Mehta</div><div class="donor-sub-cell">Physics Dept.</div></td>
+              <td><span class="badge badge-red">A+</span></td>
+              <td><span class="badge badge-amber">Faculty</span></td>
+              <td>Care Hospital</td>
+              <td class="text-muted text-sm">May 7, 2025</td>
+              <td><span class="badge badge-green"><i class="fa-solid fa-check"></i> Donated</span></td>
+            </tr>
+            <tr>
+              <td><div class="donor-name-cell">Karan Patel</div><div class="donor-sub-cell">ECE · 2nd Year</div></td>
+              <td><span class="badge badge-red">B+</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td>Ram Krishna Care</td>
+              <td class="text-muted text-sm">May 6, 2025</td>
+              <td><span class="badge badge-green"><i class="fa-solid fa-check"></i> Donated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── EMERGENCY REQUESTS PAGE ─── -->
+    <div id="page-requests" class="page">
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'t-active')">Active (3)</div>
+        <div class="tab" onclick="switchTab(this,'t-fulfilled')">Fulfilled (142)</div>
+      </div>
+      <div id="t-active" class="tab-content active">
+        <!-- REQUEST 1 -->
+        <div class="req-card critical">
+          <div class="req-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="blood-type-big">O−</div>
+                <div>
+                  <div style="font-size:16px;font-weight:700">Rajat Kumar</div>
+                  <div style="font-size:12px;color:var(--gray-400)"><i class="fa-solid fa-hospital"></i> AIIMS Raipur</div>
+                </div>
+              </div>
+              <div style="margin-top:12px;font-size:13px;color:var(--gray-600);line-height:1.7;background:var(--gray-50);border-radius:var(--radius-sm);padding:0.75rem">
+                <div><strong>Patient:</strong> Rajat Kumar &nbsp;|&nbsp; <span class="badge badge-blue">Student</span></div>
+                <div><strong>Branch/Year/Roll:</strong> B.Tech CSE · 2nd Year · 2023CSE042</div>
+                <div><strong>Units Required:</strong> 2 units &nbsp;|&nbsp; <strong>Required By:</strong> 6:00 PM, May 9</div>
+                <div><strong>Notes:</strong> Post-surgical — emergency transfusion required</div>
+                <div><strong>Contact:</strong> Prof. S.K. Mishra — <a href="tel:9876543210" style="color:var(--red)">9876543210</a></div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;margin-left:1rem">
+              <span class="badge badge-red" style="font-size:12px;padding:5px 12px">🚨 Critical</span>
+              <div class="verified" style="justify-content:flex-end;margin-top:8px"><i class="fa-solid fa-shield-check"></i> Verified by Admin</div>
+              <div style="font-size:11px;color:var(--gray-400);margin-top:4px">Posted 14 min ago</div>
+            </div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:0.75rem;margin-top:10px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:6px">Volunteers: 1 / 2 confirmed</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+          </div>
+          <div class="req-actions">
+            <button class="btn btn-primary" onclick="acceptReq('O-')"><i class="fa-solid fa-check"></i> Accept Request</button>
+            <button class="btn btn-outline" onclick="toast('Response recorded.','info')"><i class="fa-solid fa-xmark"></i> Decline</button>
+            <button class="btn btn-outline" onclick="toast('Status updated to Not Eligible.','info')"><i class="fa-solid fa-user-xmark"></i> Not Eligible</button>
+            <button class="btn btn-outline"><i class="fa-solid fa-phone"></i> Contact Requester</button>
+          </div>
+        </div>
+        <!-- REQUEST 2 -->
+        <div class="req-card high">
+          <div class="req-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="blood-type-big">B+</div>
+                <div>
+                  <div style="font-size:16px;font-weight:700">Priya Desai</div>
+                  <div style="font-size:12px;color:var(--gray-400)"><i class="fa-solid fa-hospital"></i> Ram Krishna Care Hospital</div>
+                </div>
+              </div>
+              <div style="margin-top:12px;font-size:13px;color:var(--gray-600);line-height:1.7;background:var(--gray-50);border-radius:var(--radius-sm);padding:0.75rem">
+                <div><strong>Patient:</strong> Priya Desai &nbsp;|&nbsp; <span class="badge badge-gray">First Relative of NIT Student</span></div>
+                <div><strong>Units Required:</strong> 3 units &nbsp;|&nbsp; <strong>Required By:</strong> 8:00 PM, May 9</div>
+                <div><strong>Notes:</strong> Road accident — multiple transfusions may be required</div>
+                <div><strong>Contact:</strong> Aditya Desai (Student) — <a href="tel:9123456789" style="color:var(--red)">9123456789</a></div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;margin-left:1rem">
+              <span class="badge badge-amber" style="font-size:12px;padding:5px 12px">⚠ High</span>
+              <div class="verified" style="justify-content:flex-end;margin-top:8px"><i class="fa-solid fa-shield-check"></i> Verified</div>
+            </div>
+          </div>
+          <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:0.75rem;margin-top:10px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--green)">Volunteers: 3 / 3 confirmed ✓</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green)"></div></div>
+          </div>
+          <div class="req-actions">
+            <button class="btn btn-primary" onclick="acceptReq('B+')"><i class="fa-solid fa-check"></i> Accept Request</button>
+            <button class="btn btn-outline"><i class="fa-solid fa-phone"></i> Contact Requester</button>
+          </div>
+        </div>
+        <!-- REQUEST 3 -->
+        <div class="req-card medium">
+          <div class="req-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="blood-type-big">AB+</div>
+                <div>
+                  <div style="font-size:16px;font-weight:700">Dr. Anita Joshi</div>
+                  <div style="font-size:12px;color:var(--gray-400)"><i class="fa-solid fa-hospital"></i> District Hospital Durg</div>
+                </div>
+              </div>
+              <div style="margin-top:12px;font-size:13px;color:var(--gray-600);line-height:1.7;background:var(--gray-50);border-radius:var(--radius-sm);padding:0.75rem">
+                <div><strong>Patient:</strong> Dr. Anita Joshi &nbsp;|&nbsp; <span class="badge badge-amber">Faculty</span></div>
+                <div><strong>Department:</strong> Chemistry &nbsp;|&nbsp; <strong>Designation:</strong> Associate Professor</div>
+                <div><strong>Units Required:</strong> 1 unit &nbsp;|&nbsp; <strong>Required By:</strong> Tomorrow, May 10</div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;margin-left:1rem">
+              <span class="badge badge-blue" style="font-size:12px;padding:5px 12px">Medium</span>
+              <div class="verified" style="justify-content:flex-end;margin-top:8px"><i class="fa-solid fa-shield-check"></i> Verified</div>
+            </div>
+          </div>
+          <div class="req-actions">
+            <button class="btn btn-primary" onclick="acceptReq('AB+')"><i class="fa-solid fa-check"></i> Accept Request</button>
+            <button class="btn btn-outline" onclick="toast('Response recorded.','info')"><i class="fa-solid fa-xmark"></i> Decline</button>
+            <button class="btn btn-outline" onclick="toast('Status updated.','info')"><i class="fa-solid fa-user-xmark"></i> Not Eligible</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-fulfilled" class="tab-content">
+        <div class="card">
+          <table class="donor-table">
+            <thead><tr><th>Patient</th><th>Blood</th><th>Hospital</th><th>Donor</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Neha Rao</td><td><span class="badge badge-red">O+</span></td><td>AIIMS Raipur</td><td>Rohit Kumar (ECE-3)</td><td class="text-muted text-sm">May 8</td><td><span class="badge badge-green">Fulfilled</span></td></tr>
+              <tr><td>Suresh Iyer</td><td><span class="badge badge-red">A+</span></td><td>Care Hospital</td><td>Dr. Mehta + Anjali S.</td><td class="text-muted text-sm">May 7</td><td><span class="badge badge-green">Fulfilled</span></td></tr>
+              <tr><td>Meena Pandey</td><td><span class="badge badge-red">B-</span></td><td>Apollo Raipur</td><td>Kiran Yadav (ME-4)</td><td class="text-muted text-sm">May 6</td><td><span class="badge badge-green">Fulfilled</span></td></tr>
+              <tr><td>Ravi Sharma</td><td><span class="badge badge-red">AB-</span></td><td>Ram Krishna Care</td><td>Sania Mirza (ME-2)</td><td class="text-muted text-sm">May 4</td><td><span class="badge badge-green">Fulfilled</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── DONOR DIRECTORY PAGE ─── -->
+    <div id="page-donors" class="page">
+      <div class="flex gap-2 mb-2" style="flex-wrap:wrap">
+        <input id="donor-search" placeholder="Search by name or roll number..." style="flex:1;min-width:200px" oninput="filterDonors()">
+        <select onchange="filterDonors()" id="filter-blood" style="width:auto">
+          <option value="">All Blood Groups</option>
+          <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+        </select>
+        <select style="width:auto">
+          <option>All Departments</option><option>CSE</option><option>ECE</option><option>ME</option><option>Civil</option>
+        </select>
+        <select style="width:auto">
+          <option>All Years</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Faculty</option>
+        </select>
+      </div>
+      <div class="card">
+        <table class="donor-table" id="donor-table">
+          <thead><tr><th>Donor</th><th>Blood</th><th>Category</th><th>Last Donation</th><th>Eligibility</th><th>Status</th><th></th></tr></thead>
+          <tbody id="donor-tbody">
+            <tr data-name="Arjun Sharma" data-blood="B+">
+              <td><div class="donor-name-cell">Arjun Sharma</div><div class="donor-sub-cell">CSE · 3rd Year · 2022CSE012</div></td>
+              <td><span class="badge badge-red">B+</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td class="text-muted text-sm">Feb 15, 2025</td>
+              <td><span class="badge badge-green">Eligible</span></td>
+              <td><span class="flex gap-1 flex-center"><span class="dot dot-green"></span><span class="text-sm">Available</span></span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('Donor profile opened','info')">View</button></td>
+            </tr>
+            <tr data-name="Neha Rao" data-blood="O+">
+              <td><div class="donor-name-cell">Neha Rao</div><div class="donor-sub-cell">ECE · 3rd Year · 2022ECE034</div></td>
+              <td><span class="badge badge-red">O+</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td class="text-muted text-sm">May 8, 2025</td>
+              <td><span class="badge badge-amber">56 days left</span></td>
+              <td><span class="flex gap-1 flex-center"><span class="dot dot-gray"></span><span class="text-sm text-muted">Cooldown</span></span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('Donor profile opened','info')">View</button></td>
+            </tr>
+            <tr data-name="Dr. Vikram Mehta" data-blood="A+">
+              <td><div class="donor-name-cell">Dr. Vikram Mehta</div><div class="donor-sub-cell">Physics Dept. · Associate Prof.</div></td>
+              <td><span class="badge badge-red">A+</span></td>
+              <td><span class="badge badge-amber">Faculty</span></td>
+              <td class="text-muted text-sm">May 7, 2025</td>
+              <td><span class="badge badge-amber">57 days left</span></td>
+              <td><span class="flex gap-1 flex-center"><span class="dot dot-gray"></span><span class="text-sm text-muted">Cooldown</span></span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('Donor profile opened','info')">View</button></td>
+            </tr>
+            <tr data-name="Sania Mirza" data-blood="AB-">
+              <td><div class="donor-name-cell">Sania Mirza</div><div class="donor-sub-cell">ME · 2nd Year · 2023ME056</div></td>
+              <td><span class="badge badge-red">AB-</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td class="text-muted text-sm">Nov 10, 2024</td>
+              <td><span class="badge badge-green">Eligible</span></td>
+              <td><span class="flex gap-1 flex-center"><span class="dot dot-green"></span><span class="text-sm">Available</span></span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('Donor profile opened','info')">View</button></td>
+            </tr>
+            <tr data-name="Rahul Gupta" data-blood="O-">
+              <td><div class="donor-name-cell">Rahul Gupta</div><div class="donor-sub-cell">Civil · 4th Year · 2021CIV078</div></td>
+              <td><span class="badge badge-red">O-</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td class="text-muted text-sm">Jan 20, 2025</td>
+              <td><span class="badge badge-green">Eligible</span></td>
+              <td><span class="flex gap-1 flex-center"><span class="dot dot-green"></span><span class="text-sm">Available</span></span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('Donor profile opened','info')">View</button></td>
+            </tr>
+            <tr data-name="Pooja Singh" data-blood="B+">
+              <td><div class="donor-name-cell">Pooja Singh</div><div class="donor-sub-cell">ME · 2nd Year · 2023ME022</div></td>
+              <td><span class="badge badge-red">B+</span></td>
+              <td><span class="badge badge-blue">Student</span></td>
+              <td class="text-muted text-sm">Mar 1, 2025</td>
+              <td><span class="badge badge-green">Eligible</span></td>
+              <td><span class="flex gap-1 flex-center"><span class="dot dot-green"></span><span class="text-sm">Available</span></span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('Donor profile opened','info')">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── NOTIFICATIONS PAGE ─── -->
+    <div id="page-notifications" class="page">
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'n-all')">All (5)</div>
+        <div class="tab" onclick="switchTab(this,'n-unread')">Unread (2)</div>
+        <div class="tab" onclick="switchTab(this,'n-emergency')">Emergency (3)</div>
+      </div>
+      <div id="n-all" class="tab-content active">
+        <div class="notif-item">
+          <div class="notif-dot" style="background:var(--red)"></div>
+          <div style="flex:1">
+            <div class="notif-title">🚨 URGENT BLOOD REQUIREMENT — O−</div>
+            <div class="notif-body" style="background:var(--red-light);border-radius:var(--radius-sm);padding:0.75rem;margin-top:6px;font-size:12px;line-height:1.8">
+              <div>🩸 <strong>Blood Group Required:</strong> O−</div>
+              <div>🏥 <strong>Hospital:</strong> AIIMS Raipur</div>
+              <div>👤 <strong>Patient:</strong> Rajat Kumar · Student · CSE · 2nd Year · Roll: 2023CSE042</div>
+              <div>🧪 <strong>Units Required:</strong> 2 units</div>
+              <div>📅 <strong>Required By:</strong> 6:00 PM, May 9, 2025</div>
+              <div>📞 <strong>Emergency Contact:</strong> Prof. S.K. Mishra — 9876543210</div>
+              <div>⚠ <strong>Notes:</strong> Post-surgical emergency transfusion</div>
+            </div>
+            <div class="notif-cta">
+              <button class="btn btn-primary btn-sm" onclick="acceptReq('O-')"><i class="fa-solid fa-check"></i> Accept</button>
+              <button class="btn btn-outline btn-sm" onclick="toast('Declined','info')"><i class="fa-solid fa-xmark"></i> Decline</button>
+              <button class="btn btn-outline btn-sm" onclick="toast('Not eligible response recorded','info')"><i class="fa-solid fa-user-xmark"></i> Not Eligible</button>
+              <button class="btn btn-outline btn-sm"><i class="fa-solid fa-phone"></i> Contact</button>
+            </div>
+            <div class="notif-time">14 minutes ago · SMS + Email + Push sent to 72 O- donors</div>
+          </div>
+        </div>
+
+        <div class="notif-item">
+          <div class="notif-dot" style="background:var(--amber)"></div>
+          <div style="flex:1">
+            <div class="notif-title">🩸 Blood Requirement — B+</div>
+            <div class="notif-body">Hospital: Ram Krishna Care · Patient: Priya Desai (First Relative of NIT Student)<br>Units: 3 · Required by 8:00 PM · Contact: Aditya Desai — 9123456789</div>
+            <div class="notif-time">1 hour ago · Push notification</div>
+          </div>
+        </div>
+
+        <div class="notif-item" style="opacity:0.65">
+          <div class="notif-dot" style="background:var(--green)"></div>
+          <div style="flex:1">
+            <div class="notif-title">✅ Your donation was confirmed</div>
+            <div class="notif-body">You've been confirmed as a donor for the B+ request at Care Hospital. Your contact details have been shared with the requester. Thank you for saving a life.</div>
+            <div class="notif-time">2 days ago</div>
+          </div>
+        </div>
+
+        <div class="notif-item" style="opacity:0.65">
+          <div class="notif-dot" style="background:var(--blue)"></div>
+          <div style="flex:1">
+            <div class="notif-title">💉 You're eligible to donate again!</div>
+            <div class="notif-body">Your 90-day cooldown after your last donation on Feb 15 has ended. Please update your availability status to show up in donor searches.</div>
+            <div class="notif-time">3 days ago</div>
+          </div>
+        </div>
+      </div>
+      <div id="n-unread" class="tab-content">
+        <div style="padding:2rem;text-align:center;color:var(--gray-400)"><i class="fa-solid fa-bell fa-2x" style="margin-bottom:8px;display:block"></i>2 unread notifications (shown above)</div>
+      </div>
+      <div id="n-emergency" class="tab-content">
+        <div style="padding:2rem;text-align:center;color:var(--gray-400)"><i class="fa-solid fa-triangle-exclamation fa-2x" style="color:var(--red);margin-bottom:8px;display:block"></i>3 emergency notifications this week</div>
+      </div>
+    </div>
+
+    <!-- ─── PROFILE PAGE ─── -->
+    <div id="page-profile" class="page">
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--gray-100)">
+            <div class="avatar lg">AS</div>
+            <div>
+              <div style="font-size:1.1rem;font-weight:700">Arjun Sharma</div>
+              <div class="text-sm text-muted" style="margin-top:2px">2022CSE012 · CSE, 3rd Year</div>
+              <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+                <span class="badge badge-red" style="font-size:12px">B+</span>
+                <span class="badge badge-green"><i class="fa-solid fa-check"></i> Eligible</span>
+                <span class="badge badge-blue">Admin</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+            <div class="flex-between"><span class="text-muted">Email</span><span>arjun.sharma@nitrr.ac.in</span></div>
+            <div class="flex-between"><span class="text-muted">Phone</span><span>+91 98765 43210</span></div>
+            <div class="flex-between"><span class="text-muted">Hostel</span><span>Bhopal Bhawan, Room 204</span></div>
+            <div class="flex-between"><span class="text-muted">Age</span><span>21 years</span></div>
+            <div class="flex-between"><span class="text-muted">Gender</span><span>Male</span></div>
+            <div class="flex-between"><span class="text-muted">Last Donation</span><span>Feb 15, 2025</span></div>
+            <div class="flex-between"><span class="text-muted">Total Donations</span><span style="font-weight:700;color:var(--red)">5 times 🩸</span></div>
+          </div>
+          <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-100);display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm" onclick="toast('Edit mode enabled','info')"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+            <button class="btn btn-outline btn-sm" onclick="toast('QR ID generated','success')"><i class="fa-solid fa-qrcode"></i> QR ID</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="card">
+            <div class="card-title">Availability Status</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <button class="btn btn-green btn-sm" onclick="toast('Availability set to Available','success')"><i class="fa-solid fa-check"></i> Mark Available</button>
+              <button class="btn btn-outline btn-sm" onclick="toast('Marked unavailable','info')">Mark Unavailable</button>
+            </div>
+            <div class="text-sm text-muted">Next eligible date: <strong style="color:var(--green)">Today — you're ready!</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Donation History</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="flex-between text-sm"><span>AIIMS Raipur</span><span class="text-muted">Feb 15, 2025</span></div>
+              <hr class="divider" style="margin:0">
+              <div class="flex-between text-sm"><span>Ram Krishna Care</span><span class="text-muted">Nov 10, 2024</span></div>
+              <hr class="divider" style="margin:0">
+              <div class="flex-between text-sm"><span>AIIMS Raipur</span><span class="text-muted">Aug 2, 2024</span></div>
+              <hr class="divider" style="margin:0">
+              <div class="flex-between text-sm"><span>Apollo Raipur</span><span class="text-muted">May 5, 2024</span></div>
+              <hr class="divider" style="margin:0">
+              <div class="flex-between text-sm"><span>AIIMS Raipur</span><span class="text-muted">Jan 12, 2024</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Donor QR ID</div>
+            <div class="flex gap-3 flex-center">
+              <div class="qr-box"><i class="fa-solid fa-qrcode"></i></div>
+              <div class="text-sm text-muted" style="line-height:1.6">Scan to verify donor identity at blood bank. QR links to your verified profile with full donation history.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ADMIN PAGE ─── -->
+    <div id="page-admin" class="page">
+      <div class="grid-3 mb-3">
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--red-light);color:var(--red)"><i class="fa-solid fa-users"></i></div>
+          <div class="metric-value">847</div>
+          <div class="metric-label">Total Users</div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--amber-light);color:var(--amber)"><i class="fa-solid fa-clock"></i></div>
+          <div class="metric-value">4</div>
+          <div class="metric-label">Pending Verifications</div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon-wrap" style="background:var(--red-light);color:var(--red)"><i class="fa-solid fa-ban"></i></div>
+          <div class="metric-value">3</div>
+          <div class="metric-label">Suspended Accounts</div>
+        </div>
+      </div>
+      <div class="grid-2 mb-3">
+        <div class="card">
+          <div class="card-title">Pending Request Approvals</div>
+          <div style="border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:1rem;margin-bottom:0.75rem">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight:600;font-size:13px">AB+ Request — District Hospital Durg</div>
+                <div class="text-sm text-muted">Submitted by: Dr. Anita Joshi · 30 min ago</div>
+              </div>
+              <div class="flex gap-1">
+                <button class="btn btn-primary btn-sm" onclick="toast('Request approved! Notifications sent to 89 AB+ donors','success')">Approve</button>
+                <button class="btn btn-outline btn-sm" onclick="toast('Request rejected','info')">Reject</button>
+              </div>
+            </div>
+          </div>
+          <div style="border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:1rem">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight:600;font-size:13px">A- Request — AIIMS Raipur</div>
+                <div class="text-sm text-muted">Submitted by: Prof. R. Gupta · 2 hrs ago</div>
+              </div>
+              <div class="flex gap-1">
+                <button class="btn btn-primary btn-sm" onclick="toast('Approved! Notifying A- donors','success')">Approve</button>
+                <button class="btn btn-outline btn-sm" onclick="toast('Request rejected','info')">Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Live Activity Log</div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:8px;line-height:1.6">
+            <div class="flex gap-2"><span class="text-muted" style="min-width:36px">14:32</span><span>Emergency request posted — O- · AIIMS Raipur</span></div>
+            <div class="flex gap-2"><span class="text-muted" style="min-width:36px">14:30</span><span>Notifications sent to 72 O- donors via SMS+Email</span></div>
+            <div class="flex gap-2"><span class="text-muted" style="min-width:36px">13:45</span><span>Neha Rao accepted B+ request — volunteer confirmed</span></div>
+            <div class="flex gap-2"><span class="text-muted" style="min-width:36px">13:12</span><span>New user registered — Priya Malik (ECE, 2nd Year)</span></div>
+            <div class="flex gap-2"><span class="text-muted" style="min-width:36px">12:58</span><span>B+ request fulfilled — Ram Krishna Care</span></div>
+            <div class="flex gap-2"><span class="text-muted" style="min-width:36px">12:10</span><span>User Anuj Tiwari suspended — repeated fake requests</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">User Management <button class="btn btn-outline btn-sm" onclick="toast('Donor report downloaded','success')"><i class="fa-solid fa-download"></i> Export Report</button></div>
+        <table class="donor-table">
+          <thead><tr><th>User</th><th>Blood Group</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="donor-name-cell">Rajiv Nair</div><div class="donor-sub-cell">ECE · 1st Year</div></td>
+              <td><span class="badge badge-red">A-</span></td>
+              <td>Student Donor</td>
+              <td><span class="badge badge-amber">Pending</span></td>
+              <td><button class="btn btn-primary btn-sm" onclick="toast('User verified successfully','success')">Verify</button></td>
+            </tr>
+            <tr>
+              <td><div class="donor-name-cell">Pooja Singh</div><div class="donor-sub-cell">ME · 2nd Year</div></td>
+              <td><span class="badge badge-red">O+</span></td>
+              <td>Student Donor</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="toast('User suspended','info')">Suspend</button></td>
+            </tr>
+            <tr>
+              <td><div class="donor-name-cell">Anuj Tiwari</div><div class="donor-sub-cell">Civil · 3rd Year</div></td>
+              <td><span class="badge badge-red">B+</span></td>
+              <td>Student Donor</td>
+              <td><span class="badge badge-red">Suspended</span></td>
+              <td><button class="btn btn-green btn-sm" onclick="toast('User reinstated','success')">Reinstate</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── ANALYTICS PAGE ─── -->
+    <div id="page-analytics" class="page">
+      <div class="grid-4 mb-3">
+        <div class="metric"><div class="metric-value" style="color:var(--red)">94.2%</div><div class="metric-label">Fulfillment Rate</div></div>
+        <div class="metric"><div class="metric-value">48 min</div><div class="metric-label">Avg. Response Time</div></div>
+        <div class="metric"><div class="metric-value">5.6</div><div class="metric-label">Avg. Donors/Request</div></div>
+        <div class="metric"><div class="metric-value" style="color:var(--green)">142</div><div class="metric-label">Lives Impacted</div></div>
+      </div>
+      <div class="grid-2 mb-3">
+        <div class="card">
+          <div class="card-title">Monthly Donations (2025)</div>
+          <div class="chart-wrap"><canvas id="monthChart" role="img" aria-label="Bar chart of monthly donations">Jan:18 Feb:22 Mar:15 Apr:28 May:9</canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Requests by Blood Group</div>
+          <div style="padding-top:0.5rem">
+            <div class="bar-row"><span class="bar-label">O-</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-val">17</span></div>
+            <div class="bar-row"><span class="bar-label">O+</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bar-val">12</span></div>
+            <div class="bar-row"><span class="bar-label">B+</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="bar-val">10</span></div>
+            <div class="bar-row"><span class="bar-label">A+</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-val">8</span></div>
+            <div class="bar-row"><span class="bar-label">AB+</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bar-val">5</span></div>
+            <div class="bar-row"><span class="bar-label">B-</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span class="bar-val">3</span></div>
+            <div class="bar-row"><span class="bar-label">AB-</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-val">2</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Fulfillment by Category</div>
+        <div style="display:flex;gap:2rem;flex-wrap:wrap;font-size:14px">
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--red)">96%</div><div class="text-sm text-muted">Student Requests</div></div>
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--red)">91%</div><div class="text-sm text-muted">Faculty/Staff</div></div>
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--red)">89%</div><div class="text-sm text-muted">First Relatives</div></div>
+          <div style="text-align:center"><div style="font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--amber)">100%</div><div class="text-sm text-muted">Critical Priority</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ NEW REQUEST MODAL ═══════════════════════════════════ -->
+<div class="modal-overlay" id="req-modal" onclick="closeModalOutside(event,'req-modal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🚨 New Emergency Blood Request</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('req-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--amber-light);border-radius:var(--radius-sm);padding:0.75rem 1rem;font-size:12px;color:var(--amber);margin-bottom:1.25rem">
+        <i class="fa-solid fa-info-circle"></i> Only verified college authorities can submit requests. All submissions are reviewed by admin before notifications are sent.
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Patient Name</label><input placeholder="Full name"></div>
+        <div class="form-group"><label>Blood Group Required</label>
+          <select><option value="">Select...</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Patient Category</label>
+        <select onchange="toggleFields(this.value)">
+          <option value="">Select category</option>
+          <option value="student">Student</option>
+          <option value="faculty">Faculty / Staff</option>
+          <option value="relative">First Relative of NIT Student</option>
+        </select>
+      </div>
+      <div id="modal-student" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>Branch</label><input placeholder="e.g. CSE, ECE"></div>
+          <div class="form-group"><label>Year</label><select><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option></select></div>
+        </div>
+        <div class="form-group"><label>Roll Number</label><input placeholder="e.g. 2022CSE012"></div>
+      </div>
+      <div id="modal-faculty" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>Department</label><input placeholder="Department name"></div>
+          <div class="form-group"><label>Designation</label><input placeholder="e.g. Assistant Professor"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Hospital Name</label><input placeholder="Hospital name"></div>
+        <div class="form-group"><label>Units Required</label><input type="number" min="1" max="10" placeholder="1"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Emergency Level</label>
+          <select><option>Critical</option><option>High</option><option>Medium</option></select>
+        </div>
+        <div class="form-group"><label>Required By (Date & Time)</label><input type="datetime-local"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Contact Person</label><input placeholder="Name"></div>
+        <div class="form-group"><label>Contact Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="form-group"><label>Additional Notes</label><textarea placeholder="Any medical details or special instructions..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('req-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitRequest()"><i class="fa-solid fa-triangle-exclamation"></i> Submit Emergency Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toasts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ─── NAVIGATION ───
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  window.scrollTo(0,0);
+  if (screen === 'app') initApp();
+}
+
+function showPage(page, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('page-title').textContent = {
+    dashboard:'Dashboard', requests:'Emergency Requests', donors:'Donor Directory',
+    notifications:'Notifications', profile:'My Profile', admin:'Admin Panel', analytics:'Analytics'
+  }[page] || page;
+  if (navEl) {
+    document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+    navEl.classList.add('active');
+  }
+  if (page === 'analytics') initChart();
+  window.scrollTo(0,0);
+}
+
+// ─── AUTH ───
+function doLogin() {
+  const email = document.getElementById('login-email').value;
+  if (!email) { toast('Please enter your college email','error'); return; }
+  toast('Welcome back, Arjun Sharma!','success');
+  setTimeout(() => goTo('app'), 800);
+}
+
+function doLogout() {
+  toast('Signed out successfully','info');
+  setTimeout(() => goTo('landing'), 800);
+}
+
+// ─── REGISTRATION ───
+function regStep(step) {
+  document.getElementById('reg-step-1').style.display = 'none';
+  document.getElementById('reg-step-2').style.display = 'none';
+  document.getElementById('reg-step-3').style.display = 'none';
+  document.getElementById('reg-step-' + step).style.display = 'block';
+  if (step === 3) toast('OTP sent to your college email!','success');
+}
+
+function otpNext(el, idx) {
+  if (el.value.length === 1 && idx < 5) document.getElementById('otp' + (idx+1)).focus();
+}
+
+function verifyOTP() {
+  toast('Account created! Welcome to NIT Blood Connect','success');
+  setTimeout(() => goTo('app'), 1000);
+}
+
+// ─── BLOOD REQUESTS ───
+function acceptReq(blood) {
+  toast('You are confirmed as a volunteer for ' + blood + ' request. Your details are now visible to the requester.','success');
+}
+
+// ─── MODALS ───
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModalOutside(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+
+function submitRequest() {
+  closeModal('req-modal');
+  toast('Emergency request submitted! Notifications sent to all matching donors via SMS, Email & Push','success');
+}
+
+function toggleFields(val) {
+  document.getElementById('modal-student').style.display = val === 'student' ? 'block' : 'none';
+  document.getElementById('modal-faculty').style.display = val === 'faculty' ? 'block' : 'none';
+}
+
+// ─── TABS ───
+function switchTab(el, contentId) {
+  const parent = el.closest('.tabs');
+  parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const siblingContents = document.querySelectorAll('#' + contentId.split('-')[0] + '-' + contentId.split('-')[1]);
+  el.closest('.page').querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(contentId).classList.add('active');
+}
+
+// ─── DONOR FILTER ───
+function filterDonors() {
+  const q = document.getElementById('donor-search').value.toLowerCase();
+  const blood = document.getElementById('filter-blood').value;
+  document.querySelectorAll('#donor-tbody tr').forEach(row => {
+    const name = row.dataset.name?.toLowerCase() || '';
+    const bg = row.dataset.blood || '';
+    const show = (!q || name.includes(q)) && (!blood || bg === blood);
+    row.style.display = show ? '' : 'none';
+  });
+}
+
+function filterBlood(bg) {
+  showPage('donors', null);
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.getElementById('filter-blood').value = bg;
+  filterDonors();
+  toast('Showing donors with blood group ' + bg,'info');
+}
+
+// ─── TOAST ───
+function toast(msg, type='info') {
+  const container = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type === 'success' ? 'success' : type === 'error' ? 'error' : '');
+  const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+  el.innerHTML = '<span style="font-size:16px">' + icon + '</span><span>' + msg + '</span>';
+  container.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transition='opacity 0.3s'; setTimeout(()=>el.remove(),300); }, 3500);
+}
+
+// ─── CHART ───
+let chartInited = false;
+function initChart() {
+  if (chartInited) return;
+  chartInited = true;
+  new Chart(document.getElementById('monthChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May'],
+      datasets: [{ label: 'Donations', data: [18,22,15,28,9], backgroundColor: '#C8102E', borderRadius: 6, borderSkipped: false }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 12 }, color: '#9B9890' } },
+        y: { grid: { color: '#F0EEE9' }, ticks: { font: { size: 12 }, color: '#9B9890' } }
+      }
+    }
+  });
+}
+
+function initApp() { /* app initialized */ }
+</script>
+</body>
+</html>
